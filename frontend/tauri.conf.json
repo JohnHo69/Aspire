@@ -1,0 +1,57 @@
+{
+  "build": {
+    "beforeBuildCommand": "npm run build",
+    "devUrl": "http://localhost:5173",
+    "frontendDist": "../frontend/dist",
+    "features": {
+      "clipboardAll": {
+        "allow": ["clipboard-read", "clipboard-write"]
+      }
+    }
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "ASPIRE",
+        "width": 1600,
+        "height": 900,
+        "resizable": true,
+        "fullscreen": false,
+        "darkTheme": true
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self' 'unsafe-eval'; connect-src 'self' http://localhost:8000"
+    }
+  },
+  "tauri": {
+    "allowlist": {
+      "all": false,
+      "fs": {
+        "allow": ["read", "write"],
+        "scope": ["$APPDATA"]
+      },
+      "http": {
+        "allow": ["fetch"],
+        "scope": ["http://localhost:8000/**"]
+      },
+      "shell": {
+        "allow": false
+      },
+      "os": {
+        "allow": ["platform"]
+      }
+    },
+    "windows": [
+      {
+        "label": "main",
+        "title": "ASPIRE - Market Intelligence Platform",
+        "fullscreen": false,
+        "height": 900,
+        "resizable": true,
+        "width": 1600,
+        "show": true
+      }
+    ]
+  }
+}

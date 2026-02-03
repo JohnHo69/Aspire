@@ -1,0 +1,98 @@
+#!/usr/bin/env python3
+"""
+ASPIRE Application Configuration File
+YAML format for readability
+"""
+
+# Server Configuration
+server:
+  host: 127.0.0.1
+  port: 8000
+  environment: development
+  debug: true
+
+# Database Configuration
+database:
+  url: postgresql+asyncpg://aspire:aspire@localhost:5432/aspire
+  pool_size: 20
+  max_overflow: 10
+  pool_recycle: 3600
+  echo: false
+
+# Safety Configuration (CRITICAL - Do not modify)
+safety:
+  trading_enabled: false
+  simulation_only: true
+  execution_planning_disabled: true
+  allow_real_orders: false
+
+# Data Sources Configuration
+data_sources:
+  crypto:
+    enabled: true
+    limit: 100
+    sources:
+      - coingecko
+      - binance
+      - kraken
+    
+  equities:
+    enabled: true
+    limit: 100
+    sources:
+      - polygon
+      - alpha_vantage
+  
+  onchain:
+    enabled: true
+    sources:
+      - glassnode  # Placeholder
+      - into_the_block  # Placeholder
+  
+  media:
+    enabled: true
+    sources:
+      - twitter
+      - reddit
+      - news_rss
+
+# WebSocket Configuration
+websockets:
+  enabled: true
+  binance_enabled: true
+  kraken_enabled: true
+  reconnect_attempts: 5
+  reconnect_delay_seconds: 5
+
+# AI Configuration
+ai:
+  enabled: true
+  models:
+    - pattern_detection
+    - price_forecasting
+    - regime_classification
+    - multi_source_summary
+  
+  local_llm_enabled: true
+  openai_fallback_enabled: false
+
+# Historical Data Retention
+data_retention:
+  price_history_days: 365
+  sentiment_history_days: 180
+  media_history_days: 90
+
+# Logging
+logging:
+  level: INFO
+  file: logs/aspire.log
+  console: true
+
+# Feature Flags
+features:
+  live_data: true
+  simulation: true
+  ai_insights: true
+  execution_planner: false  # ALWAYS FALSE
+  media_sentiment: true
+  onchain_analysis: true

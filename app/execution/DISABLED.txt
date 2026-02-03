@@ -1,0 +1,15 @@
+EXECUTION LAYER IS DISABLED
+
+ASPIRE is a market intelligence and simulation platform.
+NO REAL TRADING is possible.
+
+This directory contains DISABLED execution-related modules.
+The code exists only for research and planning purposes.
+
+Real execution is impossible because:
+1. No real exchange API keys with trading permissions
+2. No order submission mechanism
+3. All operations are in-memory simulations only
+4. No bridge to real markets
+
+Safety is enforced at the application level.
